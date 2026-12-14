@@ -635,7 +635,7 @@ header.site-header{
     @media(max-width:600px){.rental-feature{flex-direction:column;align-items:stretch}.rental-feature img{width:100%;max-width:none;height:190px}}
   .popular-label{color:#b91c1c;font-size:.9em;font-weight:700;white-space:nowrap}
 </style>
-</head>
+<style id="site-improvements">.quick-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.quick-nav a,.contact-dock a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;background:#176d3a;color:white}.quick-nav a:nth-child(n+3){background:#edf6ee;color:#245940}.contact-dock{display:none}.search-options{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0;padding:12px;background:#f1f8f2;border-radius:12px}.search-options label{font-size:14px}.search-options select{padding:8px;max-width:100%}.property.filter-excluded{display:none!important}#list,#familyList{display:grid;gap:14px}.property{min-width:0;margin:0}.guide-links a{color:#176d3a;font-weight:700}section[id]{scroll-margin-top:20px}@media(max-width:700px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.contact-dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:100;gap:8px;background:white;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #0002}.contact-dock a{flex:1}.contact-dock a:first-child{background:#07883f}.container{padding:10px}.section{padding:14px}#list,#familyList{grid-template-columns:minmax(0,1fr)}} </style></head>
 
 <body>
 
@@ -675,7 +675,7 @@ header.site-header{
   <section class="section" aria-label="佐世保市の賃貸物件を探す">
     <h2>佐世保市の賃貸・学生アパート・ファミリー物件</h2>
     <p class="meta">荒木地建では、長崎県立大学佐世保校周辺の学生向けアパートや、相浦・大潟町周辺のファミリー向け賃貸住宅をご案内しています。</p>
-    <div class="rental-feature">
+    <div class="quick-nav"><a href="/student-apartments.html">学生向け物件</a><a href="/grace-heights.html">ファミリー向け物件</a><a href="#owner-management">家主様・オーナー様へ</a><a href="#english">English / US Navy Housing</a></div><div class="rental-feature">
       <img src="images/casa1/01.jpg" alt="学生向けアパート カーサシティⅠの外観" width="220" height="150">
       <div class="rental-feature-body">
         <span class="rental-feature-label">学生向け</span>
@@ -800,7 +800,7 @@ header.site-header{
       <button type="button" onclick="sortByDistance()">大学に近い順</button>
     </div>
 
-    <!-- ★満室 開閉 -->
+    <div class="search-options" id="student-filter"><label>家賃 <select id="rent-limit"><option value="">指定なし</option><option value="30000">3万円以下</option><option value="40000">4万円以下</option><option value="50000">5万円以下</option></select></label><label><input type="checkbox" value="net">ネット無料</label><label><input type="checkbox" value="bath">バス・トイレ別</label><label><input type="checkbox" value="parking">駐車場あり</label><label><input type="checkbox" value="washer">室内洗濯機置場</label><label><input type="checkbox" value="near">大学まで徒歩10分以内</label><button type="button" id="reset-filter">条件を解除</button><span id="filter-result" aria-live="polite"></span></div><!-- ★満室 開閉 -->
     <div class="full-toggle">
       <div class="note">満室の物件は下にまとめています（見たいときだけ開けます）</div>
       <button id="toggleFullBtn" class="btn-ghost" type="button" aria-expanded="false" onclick="toggleFullSection()">
@@ -1551,7 +1551,7 @@ header.site-header{
 
   <!-- お問い合わせ -->
   <section class="section" id="contact">
-    <h2>お問い合わせ</h2>
+    <h2>お問い合わせ</h2><p class="meta">物件名・部屋番号（分かる場合）・氏名（フルネーム）をお知らせください。</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8D%92%E6%9C%A8%E5%9C%B0%E5%BB%BA%20%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E5%B7%9D%E4%B8%8B%E7%94%BA229-1" target="_blank" rel="noopener">Googleマップで店舗情報・口コミを見る</a></p>
     <div class="contact-actions">
       <a class="btn tel" href="tel:0956482540">📞 電話で問い合わせ</a>
       <a class="btn line" href="https://line.me/ti/p/aKy2JzFA5J" target="_blank" rel="noopener">LINEで問い合わせ</a>
@@ -1559,7 +1559,7 @@ header.site-header{
     </div>
   </section>
 
- <!-- 会社概要 -->
+ <section class="section guide-links" id="guide"><h2>お部屋探しガイド・よくある質問</h2><p><a href="/student-guide.html">新入生のお部屋探し・契約の流れ</a> ／ <a href="/family-guide.html">相浦・大潟町のファミリー向け賃貸ガイド</a></p><details><summary>合格前でも相談できますか？</summary><p>合格前のご相談も承ります。予約の可否や条件はお問い合わせください。</p></details><details><summary>初期費用はどこで確認できますか？</summary><p>各物件の詳細ページをご覧ください。契約条件に応じて個別にご案内します。</p></details></section><section class="section" id="english" lang="en"><h2>Housing inquiries in Sasebo</h2><p>Araki Chiken offers rental housing inquiries and property management in Sasebo. Please contact us by email with your preferred move-in date and housing requirements. Availability and eligibility for US Navy housing must be confirmed individually.</p><a href="mailto:arakichiken@gmail.com">Email us</a></section><!-- 会社概要 -->
 <section class="section" id="about">
   <h2>会社概要</h2>
   <div class="meta">
@@ -2007,6 +2007,6 @@ setupYouTubeClickToPlay();
 });
 </script>
 
-</body>
+<div class="contact-dock" aria-label="お問い合わせ"><a href="https://line.me/ti/p/aKy2JzFA5J" target="_blank" rel="noopener">LINEで相談</a><a href="tel:0956482540">電話で相談</a></div><script>(function(){const root=document.getElementById('student-filter');if(!root)return;const cards=[...document.querySelectorAll('#list .property')];function field(c,k){return [...c.querySelectorAll('.detail-row')].find(x=>x.querySelector('dt')?.textContent.trim()===k)?.querySelector('dd')?.textContent.trim()||''}function apply(){const limit=Number(document.getElementById('rent-limit').value);const opts=[...root.querySelectorAll('input:checked')].map(x=>x.value);let n=0;cards.forEach(c=>{const e=field(c,'設備'),p=field(c,'駐車場');const checks={net:/インターネット無料|ネット無料/.test(e),bath:/風呂トイレ別|バス[・／]トイレ別/.test(e),parking:/円|あり|付き|付$/.test(p)&&!/なし|不可/.test(p),washer:/洗濯機室内|室内洗濯機/.test(e),near:Number(c.dataset.distance)>0&&Number(c.dataset.distance)<=10};const ok=(!limit||Number(c.dataset.rent)<=limit)&&opts.every(x=>checks[x]);c.classList.toggle('filter-excluded',!ok);if(ok&&!c.classList.contains('full'))n++});document.getElementById('filter-result').textContent='募集中：'+n+'件（掲載情報による）'}root.addEventListener('change',apply);document.getElementById('reset-filter').addEventListener('click',()=>{root.querySelector('select').value='';root.querySelectorAll('input').forEach(x=>x.checked=false);apply()});apply();document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(typeof window.gtag==='function'&&/^(tel:|mailto:|https:\/\/line\.me)/.test(h))window.gtag('event','contact_click',{contact_method:h.startsWith('tel:')?'phone':h.startsWith('mailto:')?'email':'line'});});})();</script></body>
 </html>
 <!-- Retry GitHub Pages deployment after syncing_files timeout, 2026-11-10 -->
