@@ -663,11 +663,7 @@ header.site-header{
       <a href="#about">会社概要</a>
     </nav>
 
-    <div class="latest-comment">
-      <strong>最新のお知らせ：</strong>
-      <span>長崎県立大学佐世保校を受験される皆様へ</span>
-      <time>更新：2026.11.27</time>
-    </div>
+    
   </div>
 </header>
 
@@ -717,20 +713,8 @@ header.site-header{
   <script>
     // 最新のお知らせを新着情報の先頭へ反映し、日付と本文の開始位置を揃える
     (function () {
-      const latest = document.querySelector('.latest-comment');
       const news = document.querySelector('#news .news');
       if (!news) return;
-      const message = latest?.querySelector('span')?.textContent.trim();
-      const date = latest?.querySelector('time')?.textContent.replace(/^更新[：:]\s*/, '').trim();
-      if (message && date) {
-        const entry = date + '　' + message;
-        for (const item of Array.from(news.querySelectorAll('li'))) {
-          if (item.textContent.trim() === entry) item.remove();
-        }
-        const item = document.createElement('li');
-        item.textContent = entry;
-        news.prepend(item);
-      }
       for (const item of news.querySelectorAll('li')) {
         const match = item.textContent.trim().match(/^(\d{4}\.\d{1,2}\.\d{1,2})\s*(.*)$/);
         if (!match) continue;
@@ -2007,6 +1991,6 @@ setupYouTubeClickToPlay();
 });
 </script>
 
-<div class="contact-dock" aria-label="お問い合わせ"><a href="https://line.me/ti/p/aKy2JzFA5J" target="_blank" rel="noopener">LINEで相談</a><a href="tel:0956482540">電話で相談</a></div><script>(function(){const root=document.getElementById('student-filter');if(!root)return;const cards=[...document.querySelectorAll('#list .property')];function field(c,k){return [...c.querySelectorAll('.detail-row')].find(x=>x.querySelector('dt')?.textContent.trim()===k)?.querySelector('dd')?.textContent.trim()||''}function apply(){const limit=Number(document.getElementById('rent-limit').value);const opts=[...root.querySelectorAll('input:checked')].map(x=>x.value);let n=0;cards.forEach(c=>{const e=field(c,'設備'),p=field(c,'駐車場');const checks={net:/インターネット無料|ネット無料/.test(e),bath:/風呂トイレ別|バス[・／]トイレ別/.test(e),parking:/円|あり|付き|付$/.test(p)&&!/なし|不可/.test(p),washer:/洗濯機室内|室内洗濯機/.test(e),near:Number(c.dataset.distance)>0&&Number(c.dataset.distance)<=10};const ok=(!limit||Number(c.dataset.rent)<=limit)&&opts.every(x=>checks[x]);c.classList.toggle('filter-excluded',!ok);if(ok&&!c.classList.contains('full'))n++});document.getElementById('filter-result').textContent='募集中：'+n+'件（掲載情報による）'}root.addEventListener('change',apply);document.getElementById('reset-filter').addEventListener('click',()=>{root.querySelector('select').value='';root.querySelectorAll('input').forEach(x=>x.checked=false);apply()});apply();document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(typeof window.gtag==='function'&&/^(tel:|mailto:|https:\/\/line\.me)/.test(h))window.gtag('event','contact_click',{contact_method:h.startsWith('tel:')?'phone':h.startsWith('mailto:')?'email':'line'});});})();</script></body>
+<div class="contact-dock" aria-label="お問い合わせ"><a href="https://line.me/ti/p/aKy2JzFA5J" target="_blank" rel="noopener">LINE</a><a href="tel:0956482540">電話</a><a href="mailto:arakichiken@gmail.com">メール</a></div><script>(function(){const root=document.getElementById('student-filter');if(!root)return;const cards=[...document.querySelectorAll('#list .property')];function field(c,k){return [...c.querySelectorAll('.detail-row')].find(x=>x.querySelector('dt')?.textContent.trim()===k)?.querySelector('dd')?.textContent.trim()||''}function apply(){const limit=Number(document.getElementById('rent-limit').value);const opts=[...root.querySelectorAll('input:checked')].map(x=>x.value);let n=0;cards.forEach(c=>{const e=field(c,'設備'),p=field(c,'駐車場');const checks={net:/インターネット無料|ネット無料/.test(e),bath:/風呂トイレ別|バス[・／]トイレ別/.test(e),parking:/円|あり|付き|付$/.test(p)&&!/なし|不可/.test(p),washer:/洗濯機室内|室内洗濯機/.test(e),near:Number(c.dataset.distance)>0&&Number(c.dataset.distance)<=10};const ok=(!limit||Number(c.dataset.rent)<=limit)&&opts.every(x=>checks[x]);c.classList.toggle('filter-excluded',!ok);if(ok&&!c.classList.contains('full'))n++});document.getElementById('filter-result').textContent='募集中：'+n+'件（掲載情報による）'}root.addEventListener('change',apply);document.getElementById('reset-filter').addEventListener('click',()=>{root.querySelector('select').value='';root.querySelectorAll('input').forEach(x=>x.checked=false);apply()});apply();document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(typeof window.gtag==='function'&&/^(tel:|mailto:|https:\/\/line\.me)/.test(h))window.gtag('event','contact_click',{contact_method:h.startsWith('tel:')?'phone':h.startsWith('mailto:')?'email':'line'});});})();</script><style>@media(max-width:700px){.contact-dock a{flex:1;min-width:0;padding:12px 4px;font-size:14px;white-space:nowrap;text-align:center}.contact-dock a:last-child{background:#32658d;color:#fff}}</style></body>
 </html>
 <!-- Retry GitHub Pages deployment after syncing_files timeout, 2026-11-10 -->
