@@ -33,7 +33,7 @@ async function init(){
   const intro=document.createElement("p");intro.className="info-intro";intro.textContent="写真・動画・賃貸条件をまとめて確認できます。";root.append(intro);
   const folder=card.dataset.photo||id;
   const count=photoCounts[folder]||0;
-  const photos=Array.from({length:count},(_,i)=>"images/"+encodeURIComponent(folder)+"/"+String(i+1).padStart(2,"0")+".jpg");
+  const photos=folder==="family-grace"?[1,2,5,6,12,13,7,8,9,14,10,11,17,3,4,16,15,18,19,21,22,20,23,24,27,25,26,29,30,31,33,34].map(n=>"images/grace201/"+String(n).padStart(2,"0")+".webp"):Array.from({length:count},(_,i)=>"images/"+encodeURIComponent(folder)+"/"+String(i+1).padStart(2,"0")+".jpg");
   if(photos.length){
    const main=document.createElement("img");main.className="main-photo";main.src=photos[0];main.alt=title+" 写真";root.append(main);
    const thumbs=document.createElement("div");thumbs.className="thumbs";root.append(thumbs);
@@ -74,6 +74,7 @@ async function init(){
   const notice=document.createElement("p");notice.className="info-note";
   notice.textContent="掲載内容はお部屋や募集時期によって異なる場合があります。最新の条件はお問い合わせください。";
   root.append(notice);
+  if(id==="family-grace"){heading("内覧動画");const v=document.createElement("video");v.src="images/grace201/room-tour.mp4";v.controls=true;v.defaultMuted=true;v.muted=true;v.playsInline=true;v.preload="none";v.style.width="100%";root.append(v)}
   const vid=card.querySelector(".video video");if(vid){heading("内覧動画");const div=document.createElement("div");div.className="video";div.append(document.importNode(vid,true));root.append(div)}
   const actions=document.createElement("div");actions.className="actions";
   const contact=document.createElement("a");contact.href="./#contact";contact.textContent="お問い合わせ";actions.append(contact);
