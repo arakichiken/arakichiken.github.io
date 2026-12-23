@@ -682,7 +682,7 @@ header.site-header{
       </div>
     </div>
     <div class="rental-feature" aria-label="グレースハイツ入居者募集のご案内">
-      <img src="images/family-grace/01.jpg" alt="佐世保市大潟町の賃貸住宅 グレースハイツ外観" loading="eager">
+      <img src="images/grace201/01.webp" alt="佐世保市大潟町の賃貸住宅 グレースハイツ外観" loading="eager">
       <div class="rental-feature-body">
         <span class="rental-feature-label">入居者募集中</span>
         <h3>グレースハイツ｜佐世保市大潟町の3DK賃貸</h3>
@@ -1431,7 +1431,7 @@ header.site-header{
 
         <p class="subline">所在地：佐世保市大潟町307-1｜1997年築｜全12戸｜木造スレート瓦葺き2階建</p>
         <dl class="details-table">
-  <div class="detail-row"><dt>間取り</dt><dd>3DK（8和、8洋、9洋、10DK）</dd></div>
+  <div class="detail-row"><dt>間取り</dt><dd>3DK（201号室：洋室8帖・6帖・9帖、DK8帖）</dd></div>
   <div class="detail-row"><dt>家賃</dt><dd>65,000円</dd></div>
   <div class="detail-row"><dt>共益費</dt><dd>なし（0円）</dd></div>
   <div class="detail-row"><dt>敷金</dt><dd>なし（0円）</dd></div>
@@ -1824,7 +1824,7 @@ function buildGalleryForCard(card){
   gallery.dataset.built = "1";
 
   const title = (card.querySelector("h3")?.textContent || "物件").trim();
-  const sources = Array.from({length:count}, (_,i) =>
+  const sources = folder==="family-grace"?[1,2,5,6,12,13,7,8,9,14,10,11,17,3,4,16,15,18,19,21,22,20,23,24,27,25,26,29,30,31,33,34].map(n=>`images/grace201/${String(n).padStart(2,"0")}.webp`):Array.from({length:count}, (_,i) =>
     `images/${folder}/${String(i+1).padStart(2,"0")}.jpg`
   );
   const main = document.createElement("div");
@@ -1948,7 +1948,7 @@ function buildPropertyPreviews(){
     photo.href="property.html?id="+encodeURIComponent(id);
     photo.setAttribute("aria-label",title+"の詳細を見る");
     const img=document.createElement("img");
-    img.src="images/"+encodeURIComponent(folder)+"/01.jpg";
+    img.src=folder==="family-grace"?"images/grace201/01.webp":"images/"+encodeURIComponent(folder)+"/01.jpg";
     img.alt=title+" 外観写真";
     img.loading="lazy";
     photo.addEventListener("click", () => sessionStorage.setItem("propertyListScroll", String(window.scrollY)));
