@@ -29,7 +29,7 @@ async function init(){
     const description=document.createElement("meta");description.name="description";description.content=casaName+"（佐世保市大潟町）の学生向け賃貸アパート。長崎県立大学佐世保校周辺のお部屋探しに。荒木地建で室内写真・間取り・動画・募集条件を確認できます。";document.head.append(description);
   }
   root.replaceChildren();
-  const h=document.createElement("h1");h.textContent=title;root.append(h);if(id==="casa2"){const booklet=document.createElement("p");booklet.className="info-intro";booklet.textContent="2027年度 大学生協冊子掲載物件 No.9112";root.append(booklet);}
+  const h=document.createElement("h1");h.textContent=title;root.append(h);const bookletNumbers={"north":"911301","arthouse":"9222","asahi":"9121","casa1":"9092","villa":"9098","prima":"9337","student":"9031","niban":"927001","casamento":"9170","casa2":"9112"};if(bookletNumbers[id]){const booklet=document.createElement("p");booklet.className="info-intro";booklet.textContent="2027年度 大学生協冊子掲載物件 No."+bookletNumbers[id];root.append(booklet);}
   const status=card.querySelector(".status");
   if(status){const el=document.createElement("span");el.className="status "+(status.classList.contains("full")?"full":"");el.textContent=status.textContent.trim();root.append(el)}
   const rent=card.querySelector(".property-rent-summary strong")?.textContent.trim()||"お問い合わせください";
