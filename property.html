@@ -23,14 +23,18 @@ async function init(){
   const card=[...doc.querySelectorAll(".property")].find(el=>el.id===id);
   if(!card)throw Error("物件が見つかりません");
   const title=card.querySelector("h3")?.textContent.trim()||"物件";
-  document.title=title+"｜荒木地建";
+  const casaName=id==="casa1"?"カーサシティⅠ":id==="casa2"?"カーサシティⅡ":null;
+  document.title=casaName?casaName+"｜佐世保市大潟町・長崎県立大学の学生賃貸｜荒木地建":title+"｜荒木地建";
+  if(casaName){
+    const description=document.createElement("meta");description.name="description";description.content=casaName+"（佐世保市大潟町）の学生向け賃貸アパート。長崎県立大学佐世保校周辺のお部屋探しに。荒木地建で室内写真・間取り・動画・募集条件を確認できます。";document.head.append(description);
+  }
   root.replaceChildren();
   const h=document.createElement("h1");h.textContent=title;root.append(h);
   const status=card.querySelector(".status");
   if(status){const el=document.createElement("span");el.className="status "+(status.classList.contains("full")?"full":"");el.textContent=status.textContent.trim();root.append(el)}
   const rent=card.querySelector(".property-rent-summary strong")?.textContent.trim()||"お問い合わせください";
   const rentDiv=document.createElement("div");rentDiv.className="rent";const small=document.createElement("small");small.textContent="家賃";rentDiv.append(small,document.createTextNode(rent));root.append(rentDiv);
-  const intro=document.createElement("p");intro.className="info-intro";intro.textContent="写真・動画・賃貸条件をまとめて確認できます。";root.append(intro);
+  const intro=document.createElement("p");intro.className="info-intro";intro.textContent=casaName?casaName+"は佐世保市大潟町にある長崎県立大学佐世保校周辺の学生向け賃貸アパートです。写真・動画・賃貸条件をご確認ください。":"写真・動画・賃貸条件をまとめて確認できます。";root.append(intro);
   const folder=card.dataset.photo||id;
   const count=photoCounts[folder]||0;
   const photos=folder==="family-grace"?[1,2,5,6,12,13,7,8,9,14,10,11,17,3,4,16,15,18,19,21,22,20,23,24,27,25,26,29,30,31,33,34].map(n=>"images/grace201/"+String(n).padStart(2,"0")+".webp"):Array.from({length:count},(_,i)=>"images/"+encodeURIComponent(folder)+"/"+String(i+1).padStart(2,"0")+".jpg");
